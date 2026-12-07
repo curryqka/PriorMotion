@@ -6,6 +6,7 @@ Kangan Qian, Jinyu Miao, Xinyu Jiao, Ziang Luo, Zheng Fu, Yining Shi, Yunlong Wa
 
 [[Paper (CVF)]](https://openaccess.thecvf.com/content/ICCV2025/html/Qian_PriorMotion_Generative_Class-Agnostic_Motion_Prediction_with_Raster-Vector_Motion_Field_Priors_ICCV_2025_paper.html)
 [[arXiv]](https://arxiv.org/abs/2412.04020)
+[[Weights (ModelScope)]](https://modelscope.cn/models/curryqka/PriorMotion)
 
 PriorMotion predicts per-cell motion on LiDAR bird's-eye-view grids. It models motion field priors
 (rigidity, temporal consistency, future interactions) as distributions in a structured latent space:
@@ -54,9 +55,10 @@ python tools/flatten_eval_data.py $PRIORMOTION_DATA/test
 
 ## Evaluation
 
-Download `priormotion_nuscenes.pth` from [ModelScope](MODELSCOPE_URL) into `checkpoints/`, then:
+Download `priormotion_nuscenes.pth` from [ModelScope](https://modelscope.cn/models/curryqka/PriorMotion) into `checkpoints/`, then:
 
 ```bash
+modelscope download --model curryqka/PriorMotion priormotion_nuscenes.pth --local_dir checkpoints
 python tools/eval.py --ckpt checkpoints/priormotion_nuscenes.pth \
     --data-root $PRIORMOTION_DATA/test --split test --out-dir results/test
 ```
