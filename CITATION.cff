@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "PriorMotion"
+authors:
+  - family-names: Qian
+    given-names: Kangan
+preferred-citation:
+  type: conference-paper
+  title: "PriorMotion: Generative Class-Agnostic Motion Prediction with Raster-Vector Motion Field Priors"
+  authors:
+    - {family-names: Qian, given-names: Kangan}
+    - {family-names: Miao, given-names: Jinyu}
+    - {family-names: Jiao, given-names: Xinyu}
+    - {family-names: Luo, given-names: Ziang}
+    - {family-names: Fu, given-names: Zheng}
+    - {family-names: Shi, given-names: Yining}
+    - {family-names: Wang, given-names: Yunlong}
+    - {family-names: Jiang, given-names: Kun}
+    - {family-names: Yang, given-names: Diange}
+  collection-title: "Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)"
+  year: 2025
+  start: 27284
+  end: 27294

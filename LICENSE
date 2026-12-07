@@ -1,0 +1,20 @@
+PriorMotion is licensed per file; each source file carries an SPDX-License-Identifier header.
+
+1. Files marked Apache-2.0
+   License: Apache License 2.0, full text in LICENSES/Apache-2.0.txt.
+   Covers the PriorMotion model (generator, VAE, spatial GRU, raster and vector prior encoders),
+   instance extraction, the trainer, configuration utilities and the command-line tools.
+   Several of these files depend at runtime on the AGPL-licensed files below; a combined work
+   distributed with those dependencies must satisfy the AGPL.
+
+2. Files marked AGPL-3.0-or-later
+   License: GNU Affero General Public License v3.0 or later, full text in
+   LICENSES/AGPL-3.0-or-later.txt.
+   Derived from MERL MotionNet (https://github.com/merlresearch/MotionNet),
+   Copyright (C) 2020, 2023 Mitsubishi Electric Research Laboratories (MERL):
+   BEV pre-processing, data loading, the STPN backbone and heads, losses and evaluation.
+   data/split.npy is the scene split file from the same repository.
+
+3. Data and weights
+   nuScenes data and weights trained on it are subject to the nuScenes terms of use
+   (https://www.nuscenes.org/terms-of-use).

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+work_dirs/
+checkpoints/
+results/
+*.pth
+*.pt
+.vscode/
+.idea/

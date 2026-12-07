@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "priormotion"
+version = "1.0.0"
+description = "PriorMotion (ICCV 2025): generative class-agnostic motion prediction with raster-vector motion field priors"
+requires-python = ">=3.9"
+dependencies = [
+    "torch>=2.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "scikit-learn>=1.3",
+    "pyquaternion",
+    "numba",
+    "pyyaml",
+    "tqdm",
+]
+
+[tool.setuptools.packages.find]
+include = ["priormotion*"]

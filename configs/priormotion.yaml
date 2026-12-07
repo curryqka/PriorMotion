@@ -1,0 +1,35 @@
+# PriorMotion (RVpE + DSpG), nuScenes, MotionNet BEV protocol.
+data:
+  train_root: ${PRIORMOTION_DATA}/train
+  val_root: ${PRIORMOTION_DATA}/val
+
+model:
+  use_rvpe: true
+  num_grid: 20
+
+optim:
+  lr: 0.0016
+  milestones: [10, 20, 30, 40]   # MultiStepLR, gamma 0.5
+
+train:
+  epochs: 45
+  batch_size: 2
+  accum_steps: 2                 # effective batch size 4
+  workers: 4
+  seed: 0
+  val_interval: 5
+  val_batch_size: 2
+  cache_size: 2500
+
+loss:
+  use_bg_tc: true
+  use_fg_tc: true
+  use_sc: true
+  nn_sampling: false
+  reg_weight_bg_tc: 0.1
+  reg_weight_fg_tc: 2.5
+  reg_weight_sc: 2.0
+  aux_re_weight: 5.0
+  kld_weight: 0.5
+
+log_interval: 50
