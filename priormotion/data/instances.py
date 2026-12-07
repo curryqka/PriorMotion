@@ -1,16 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Instance sequences for VpE, built from scene GT (training only)."""
+"""Instance sequences built from scene GT (training only)."""
 import numpy as np
 
 
 def get_instance_info(disp_gt, cat_gt, inst_map, num_grid=20, voxel_xy=0.25):
-    """Paper-format instance sequences: num_grid points sampled along each instance trajectory plus per-frame displacements.
-
-    disp_gt: (B, T, 2, H, W) in meters; cat_gt: (B, C, H, W); inst_map: (B, H, W).
-    Returns per sample traj (N_ins, num_grid, 2) in pixel coords, disp_seq (N_ins, T, 2) in meters,
-    onehot (N_ins, C). Trajectory = instance centroid + cumulative mean per-frame displacement
-    (meters -> pixels, /0.25).
-    """
+    """Per-instance trajectory points, displacement sequences and one-hot categories."""
     B, T, _, H, W = disp_gt.shape
     out_traj, out_disp, out_cat = [], [], []
     for b in range(B):

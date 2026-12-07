@@ -1,12 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Note: this module depends at runtime on AGPL-3.0-or-later code (losses, data, evaluation)
 # derived from MERL MotionNet. See LICENSE.
-"""PriorMotion trainer.
-
-Training is teacher-forced: scene GT (class 5 ch + displacement 2T ch + motion state 2 ch) is
-passed to the model so the future posterior is sampled instead of the observation prior. The
-objective is aux_re_weight * MotionNet loss + kld_weight * KL(future || present).
-"""
+"""PriorMotion trainer."""
 import json
 import os
 import time

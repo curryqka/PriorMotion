@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Derived from MERL MotionNet (https://github.com/merlresearch/MotionNet).
-"""BEV grid and GT generation, ported from upstream data/data_utils.py.
-
-Voxel/pillar variants and tuning helpers are not used by the MotionNet data path and are omitted.
-"""
+"""BEV grid and ground-truth generation."""
 import numpy as np
 from pyquaternion import Quaternion
 

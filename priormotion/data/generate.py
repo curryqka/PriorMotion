@@ -1,13 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Derived from MERL MotionNet (https://github.com/merlresearch/MotionNet).
-"""Preprocess nuScenes into MotionNet-format data, ported from the upstream data/gen_data.py loop.
-
-Structural differences only:
-- The caller supplies the scene list, allowing subsets; upstream processes a full split.
-- The caller supplies the output directory; this creates it with makedirs instead of requiring
-  its parent to exist.
-Sampling, frame skipping, instance reordering, and sparsification are unchanged.
-"""
+"""Preprocess nuScenes into MotionNet-format BEV data."""
 import os
 
 import numpy as np

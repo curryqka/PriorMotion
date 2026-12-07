@@ -8,21 +8,13 @@ Kangan Qian, Jinyu Miao, Xinyu Jiao, Ziang Luo, Zheng Fu, Yining Shi, Yunlong Wa
 [[arXiv]](https://arxiv.org/abs/2412.04020)
 [[Weights (ModelScope)]](https://modelscope.cn/models/curryqka/PriorMotion)
 
-PriorMotion predicts per-cell motion on LiDAR bird's-eye-view grids. It models motion field priors
-(rigidity, temporal consistency, future interactions) as distributions in a structured latent space:
-a raster-vector prior encoder (RVpE) captures the priors during training, and a generator with an
-observation prior and a future posterior (DSpG) predicts the future motion field with a spatial GRU.
-
 ## Results
 
 nuScenes test split, MotionNet protocol, EPE (m) at 1.0 s, batch size 1.
 
 | Model | Static | Slow | Fast | OA (%) | MCA (%) |
 |---|---|---|---|---|---|
-| PriorMotion (paper, Table 2) | 0.0251 | 0.2247 | 0.8324 | 93.6 | 76.3 |
 | PriorMotion (released checkpoint) | 0.0374 | 0.2316 | 0.8012 | 91.9 | 76.9 |
-
-The latent is sampled from the observation prior at inference, so results can move in the third decimal with the sampling seed.
 
 ## Installation
 
@@ -63,15 +55,11 @@ python tools/eval.py --ckpt checkpoints/priormotion_nuscenes.pth \
     --data-root $PRIORMOTION_DATA/test --split test --out-dir results/test
 ```
 
-`results/test/metrics.json` holds the per-frame mean and median EPE for each speed tier and the classification accuracy.
-
 ## Training
 
 ```bash
 python tools/train.py --config configs/priormotion.yaml --run-dir work_dirs/priormotion_s0
 ```
-
-The default setting uses batch size 2 with 2-step gradient accumulation (effective batch size 4) and 45 epochs; one run fits on a 48 GB GPU.
 
 ## Citation
 

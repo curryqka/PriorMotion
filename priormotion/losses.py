@@ -1,12 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Derived from MERL MotionNet (https://github.com/merlresearch/MotionNet).
-"""MotionNet losses, ported from upstream train_multi_seq.py.
-
-Upstream controls switches through module-level globals; here they are LossConfig fields. Upstream
-compute_and_bp_loss performs zero_grad/backward/step internally; here compute_losses is a pure
-function and the trainer handles backward and step. Grid size 256 and the five categories are
-hard-coded; the weight vector [0.005, 1, 1, 1, 1] is in _BG_WEIGHT.
-"""
+"""Training losses."""
 from dataclasses import dataclass, fields
 
 import numpy as np

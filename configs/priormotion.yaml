@@ -1,4 +1,4 @@
-# PriorMotion (RVpE + DSpG), nuScenes, MotionNet BEV protocol.
+# PriorMotion on nuScenes.
 data:
   train_root: ${PRIORMOTION_DATA}/train
   val_root: ${PRIORMOTION_DATA}/val

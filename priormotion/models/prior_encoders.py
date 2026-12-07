@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Vector prior encoding (VpE) and prior cross-attention (PCA) building blocks."""
+"""Prior encoder building blocks."""
 import torch
 import torch.nn as nn
 
@@ -39,7 +39,7 @@ class SineContinuousPositionalEncoding(nn.Module):
 
 
 class MaskedCrossAttention(nn.Module):
-    """PCA: BEV features (query) attend to instance tokens (key/value); padded tokens are masked."""
+    """Cross-attention from BEV features to instance tokens."""
 
     def __init__(self, embed_dims=256, num_heads=8, dropout=0.0):
         super().__init__()
@@ -60,9 +60,7 @@ class MaskedCrossAttention(nn.Module):
 
 
 class VpE(nn.Module):
-    """Vector prior encoding (paper Eq. 5): num_grid points sampled along each instance trajectory
-    (sinusoidal encoding) + one-hot category + LSTM over the per-frame displacement sequence,
-    projected to one token per instance and refined by a Transformer encoder (ISA)."""
+    """Vector prior encoder (VpE)."""
 
     def __init__(self, out_seq_len=20, num_grid=20, cat_num=5, d_m=16,
                  dmodel=256, hidden_dim=2048, nheads=8, nlayers=6):

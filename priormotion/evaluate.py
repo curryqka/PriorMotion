@@ -1,13 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Derived from MERL MotionNet (https://github.com/merlresearch/MotionNet).
-"""Displacement and classification evaluation, ported from upstream eval.py (eval_motion_displacement).
-
-- Protocol motionnet_v1: static/slow/fast tiers (0.2 m/s gate, 5/20 m/s bins),
-  evaluated frames [4, 8, 12, 16, 20] (0.2 s apart), ROI border of 8 pixels.
-- Writes metrics.json directly; the txt output keeps the upstream format for comparison.
-- OA is accumulated globally over cells, so batch size > 1 is valid. The confusion matrix
-  uses explicit labels for the 5 classes.
-"""
+"""Motion displacement and classification evaluation (MotionNet protocol)."""
 import json
 import os
 

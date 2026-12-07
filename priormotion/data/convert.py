@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Derived from MERL MotionNet (https://github.com/merlresearch/MotionNet).
-"""Dense BEV assembly and sparsification, ported from upstream data/gen_data.py, with round-trip assertions."""
+"""Dense BEV assembly and sparsification."""
 import numpy as np
 
 from priormotion.data.grid import gen_2d_grid_gt, voxelize_occupy

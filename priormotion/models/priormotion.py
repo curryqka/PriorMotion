@@ -1,12 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Note: this module depends at runtime on AGPL-3.0-or-later primitives in
 # priormotion.models.motionnet_blocks (derived from MERL MotionNet). See LICENSE.
-"""PriorMotion: generative class-agnostic motion prediction with raster-vector motion field priors.
-
-Training uses the future branch: scene GT (and, with RVpE, the raster/vector priors) is encoded
-into a future posterior that replaces the observation prior when sampling the latent. Inference
-samples from the observation prior only, so the RVpE modules are training-time components.
-"""
+"""PriorMotion model."""
 from collections import OrderedDict
 from typing import List
 
@@ -22,9 +17,7 @@ CAT_NUM = 5
 
 
 class RpE(nn.Module):
-    """Raster prior encoding (paper Eq. 2-4). Local branch: 1x1 3D conv on the motion field folded
-    over time plus 1x1 2D conv on [C, S]; global branch: downsampled motion field -> temporal
-    self-attention (TSA) -> add [C, S] -> spatial self-attention (SSA). rho fuses the two branches."""
+    """Raster prior encoder (RpE)."""
 
     def __init__(self, out_seq_len=20, channels=32, global_size=32, nheads=4):
         super().__init__()
@@ -209,12 +202,7 @@ class SimpleVAE(nn.Module):
 
 
 class PriorMotion(nn.Module):
-    """PriorMotion with the DSpG generator and (optionally) the RVpE training priors.
-
-    forward(bevs) samples from the observation prior (inference). forward(bevs, scene_gt,
-    instance_info) is the training path: the future posterior is conditioned on scene GT, and
-    with use_rvpe on the raster (RpE) and vector (VpE + PCA) priors fused as in Eq. 7.
-    """
+    """PriorMotion. forward(bevs) runs inference; scene_gt / instance_info are used in training."""
 
     def __init__(self, out_seq_len=20, motion_category_num=2, height_feat_size=HEIGHT_FEAT,
                  use_rvpe=True, num_grid=20, use_checkpoint=True):
@@ -222,7 +210,7 @@ class PriorMotion(nn.Module):
         self.out_seq_len = out_seq_len
         self.use_rvpe = use_rvpe
         self.use_checkpoint = use_checkpoint
-        vae_hidden = [32, 64, 128, 256]                        # 16x16 latent for a 256x256 BEV
+        vae_hidden = [32, 64, 128, 256]
 
         self.stpn = STPN(height_feat_size=height_feat_size)
         self.cell_classify = CellClassification()
@@ -243,7 +231,7 @@ class PriorMotion(nn.Module):
             self.prior_fuser = ConvFuser(in_channels=[32, 32, 32], out_channels=32)
 
     def _rvpe_fuse(self, x, scene_gt, instance_info):
-        """B_prior = fuser([B, P_R, PCA(q=B, kv=P_V)]) (Eq. 7). PCA is zero when a sample has fewer than two instances."""
+        """Fuse BEV features with the raster and vector priors."""
         B = x.size(0)
         p_r = self.rpe(scene_gt)
         pca_map = torch.zeros_like(x)
@@ -275,7 +263,7 @@ class PriorMotion(nn.Module):
         _, _, gauss_h, gauss_w = z.shape
         sample = z.unsqueeze(1).repeat(1, self.out_seq_len, 4, 4, 4)
         if self.use_checkpoint and self.training:
-            # the T=20 SGRU unroll needs >40 GB of activations; recompute in backward instead
+            # gradient checkpointing to save memory
             disp_feat = cp.checkpoint(self.future_prediction, sample, x_6, use_reentrant=False)
         else:
             disp_feat = self.future_prediction(sample, x_6)

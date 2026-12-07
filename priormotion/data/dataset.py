@@ -1,9 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Derived from MERL MotionNet (https://github.com/merlresearch/MotionNet).
-"""MotionNet data loaders, ported from upstream data/nuscenes_dataloader.py.
-
-Caching, sparse-dict expansion, and classify_speed_level calls match upstream.
-"""
+"""MotionNet-format data loaders."""
 import hashlib
 import json
 import os
@@ -31,10 +28,7 @@ def _listing_cache_dir():
 
 
 def _cached_entries(root, kind):
-    """Cache directory listings by root mtime; stat on NAS is slow.
-
-    kind is "dirs" or "files"; a root mtime change invalidates the cache.
-    """
+    """Cache directory listings, invalidated when the root mtime changes."""
     os.makedirs(_listing_cache_dir(), exist_ok=True)
     key = hashlib.sha1(f"{os.path.realpath(root)}:{kind}".encode()).hexdigest()
     cache_file = os.path.join(_listing_cache_dir(), key + ".json")
