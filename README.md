@@ -9,6 +9,12 @@ PriorMotion predicts class-agnostic motion on LiDAR bird's-eye-view grids with a
 [[Paper]](https://openaccess.thecvf.com/content/ICCV2025/html/Qian_PriorMotion_Generative_Class-Agnostic_Motion_Prediction_with_Raster-Vector_Motion_Field_Priors_ICCV_2025_paper.html)
 [[arXiv]](https://arxiv.org/abs/2412.04020)
 [[Weights]](https://modelscope.cn/models/curryqka/PriorMotion)
+[[Project Page]](https://curryqka.github.io/PriorMotion/)
+
+<p align="center"><img src="https://curryqka.github.io/PriorMotion/static/vis/scene_315.gif" width="90%" alt="Ground truth and PriorMotion prediction"></p>
+<p align="center"><sub>nuScenes test scene. Left: ground truth; right: PriorMotion (released checkpoint). Arrows show 1.0 s displacement.</sub></p>
+
+<p align="center"><img src="https://curryqka.github.io/PriorMotion/static/img/overview.jpg" width="95%" alt="PriorMotion architecture"></p>
 
 ## Installation
 
@@ -37,6 +43,13 @@ python tools/flatten_eval_data.py $PRIORMOTION_DATA/test
 modelscope download --model curryqka/PriorMotion priormotion_nuscenes.pth --local_dir checkpoints
 python tools/eval.py --ckpt checkpoints/priormotion_nuscenes.pth \
     --data-root $PRIORMOTION_DATA/test --split test --out-dir results/test
+```
+
+## Visualization
+
+```bash
+python tools/visualize.py --ckpt checkpoints/priormotion_nuscenes.pth \
+    --data-root $PRIORMOTION_DATA/test --scene 315 --out results/vis/scene_315.gif
 ```
 
 ## Training

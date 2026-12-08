@@ -9,6 +9,12 @@ PriorMotion 在激光雷达鸟瞰图（BEV）栅格上进行类别无关的运�
 [[论文]](https://openaccess.thecvf.com/content/ICCV2025/html/Qian_PriorMotion_Generative_Class-Agnostic_Motion_Prediction_with_Raster-Vector_Motion_Field_Priors_ICCV_2025_paper.html)
 [[arXiv]](https://arxiv.org/abs/2412.04020)
 [[权重]](https://modelscope.cn/models/curryqka/PriorMotion)
+[[项目主页]](https://curryqka.github.io/PriorMotion/)
+
+<p align="center"><img src="https://curryqka.github.io/PriorMotion/static/vis/scene_315.gif" width="90%" alt="真值与 PriorMotion 预测"></p>
+<p align="center"><sub>nuScenes 测试场景，左：真值，右：PriorMotion（公开权重）；箭头为 1.0 秒位移。</sub></p>
+
+<p align="center"><img src="https://curryqka.github.io/PriorMotion/static/img/overview.jpg" width="95%" alt="PriorMotion 结构"></p>
 
 ## 安装
 
@@ -37,6 +43,13 @@ python tools/flatten_eval_data.py $PRIORMOTION_DATA/test
 modelscope download --model curryqka/PriorMotion priormotion_nuscenes.pth --local_dir checkpoints
 python tools/eval.py --ckpt checkpoints/priormotion_nuscenes.pth \
     --data-root $PRIORMOTION_DATA/test --split test --out-dir results/test
+```
+
+## 可视化
+
+```bash
+python tools/visualize.py --ckpt checkpoints/priormotion_nuscenes.pth \
+    --data-root $PRIORMOTION_DATA/test --scene 315 --out results/vis/scene_315.gif
 ```
 
 ## 训练
