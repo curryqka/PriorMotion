@@ -1,5 +1,7 @@
 # PriorMotion
 
+**English** | [简体中文](README_zh-CN.md)
+
 Official code for **PriorMotion: Generative Class-Agnostic Motion Prediction with Raster-Vector Motion Field Priors** (ICCV 2025).
 
 PriorMotion predicts class-agnostic motion on LiDAR bird's-eye-view grids with a generative model guided by motion field priors.
