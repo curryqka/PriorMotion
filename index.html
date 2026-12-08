@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PriorMotion (ICCV 2025)</title>
+<meta name="description" content="PriorMotion: Generative Class-Agnostic Motion Prediction with Raster-Vector Motion Field Priors. ICCV 2025.">
+<meta property="og:title" content="PriorMotion (ICCV 2025)">
+<meta property="og:description" content="Generative class-agnostic motion prediction with raster-vector motion field priors.">
+<meta property="og:image" content="https://curryqka.github.io/PriorMotion/static/img/teaser.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --fg:#1d1d1f; --muted:#5f6368; --accent:#2f5fd0; --line:#e5e7eb; --bg:#ffffff; --soft:#f6f7f9; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif; color:var(--fg); background:var(--bg); line-height:1.65; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  header { text-align:center; padding:56px 0 24px; }
+  .venue { display:inline-block; font-size:14px; font-weight:600; letter-spacing:.04em; color:var(--accent); border:1px solid var(--accent); border-radius:999px; padding:2px 12px; margin-bottom:16px; }
+  h1 { font-size:clamp(28px,4.6vw,42px); line-height:1.2; margin:0 0 8px; }
+  .subtitle { font-size:clamp(17px,2.4vw,22px); color:var(--muted); margin:0 0 22px; font-weight:500; }
+  .authors { font-size:17px; margin:0 0 6px; }
+  .authors span { white-space:nowrap; margin:0 6px; }
+  .affil { font-size:14px; color:var(--muted); margin:2px 0; }
+  .links { margin:24px 0 8px; display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }
+  .btn { display:inline-flex; align-items:center; gap:6px; background:#24292f; color:#fff; text-decoration:none; padding:9px 18px; border-radius:999px; font-size:15px; font-weight:500; }
+  .btn:hover { background:#3a4048; }
+  .lang { position:fixed; top:14px; right:16px; z-index:10; display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; font-size:13px; }
+  .lang button { border:0; background:none; padding:5px 12px; cursor:pointer; color:var(--muted); font:inherit; }
+  .lang button.on { background:#24292f; color:#fff; }
+  section { padding:28px 0; border-top:1px solid var(--line); }
+  h2 { font-size:24px; margin:0 0 14px; text-align:center; }
+  p { margin:0 0 12px; }
+  .abstract { text-align:justify; }
+  figure { margin:0 0 8px; }
+  figure img { width:100%; height:auto; display:block; border-radius:6px; }
+  figcaption { font-size:14px; color:var(--muted); margin-top:8px; text-align:center; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:16px; }
+  .grid figure img { background:#121216; }
+  pre { background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:14px; overflow-x:auto; font-size:13px; line-height:1.5; }
+  footer { font-size:13px; color:var(--muted); text-align:center; padding:24px 0 40px; border-top:1px solid var(--line); }
+  footer a, .affil a { color:inherit; }
+  [data-lang="zh"] { display:none; }
+  body.zh [data-lang="en"] { display:none; }
+  body.zh [data-lang="zh"] { display:revert; }
+  @media (max-width:520px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="lang" role="group" aria-label="Language">
+  <button id="btn-en" class="on" onclick="setLang('en')">EN</button>
+  <button id="btn-zh" onclick="setLang('zh')">中文</button>
+</div>
+
+<header class="wrap">
+  <div class="venue">ICCV 2025</div>
+  <h1>PriorMotion</h1>
+  <p class="subtitle">Generative Class-Agnostic Motion Prediction with Raster-Vector Motion Field Priors</p>
+  <p class="authors">
+    <span>Kangan Qian<sup>1</sup></span><span>Jinyu Miao<sup>1</sup></span><span>Xinyu Jiao<sup>1,†</sup></span>
+    <span>Ziang Luo<sup>1</sup></span><span>Zheng Fu<sup>1</sup></span><span>Yining Shi<sup>1</sup></span>
+    <span>Yunlong Wang<sup>1</sup></span><span>Kun Jiang<sup>1,2,†</sup></span><span>Diange Yang<sup>1,2,†</sup></span>
+  </p>
+  <p class="affil" data-lang="en"><sup>1</sup>School of Vehicle and Mobility, Tsinghua University &nbsp; <sup>2</sup>State Key Laboratory of Intelligent Green Vehicle and Mobility, Tsinghua University</p>
+  <p class="affil" data-lang="zh"><sup>1</sup>清华大学车辆与运载学院 &nbsp; <sup>2</sup>清华大学智能绿色车辆与交通全国重点实验室</p>
+  <p class="affil" data-lang="en"><sup>†</sup>Corresponding authors</p>
+  <p class="affil" data-lang="zh"><sup>†</sup>通讯作者</p>
+  <div class="links">
+    <a class="btn" href="https://openaccess.thecvf.com/content/ICCV2025/html/Qian_PriorMotion_Generative_Class-Agnostic_Motion_Prediction_with_Raster-Vector_Motion_Field_Priors_ICCV_2025_paper.html"><span data-lang="en">Paper</span><span data-lang="zh">论文</span></a>
+    <a class="btn" href="https://arxiv.org/abs/2412.04020">arXiv</a>
+    <a class="btn" href="https://github.com/curryqka/PriorMotion"><span data-lang="en">Code</span><span data-lang="zh">代码</span></a>
+    <a class="btn" href="https://modelscope.cn/models/curryqka/PriorMotion"><span data-lang="en">Weights</span><span data-lang="zh">权重</span></a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <figure>
+      <img src="static/vis/scene_315.gif" alt="Ground truth and PriorMotion prediction on a nuScenes test scene" loading="eager">
+      <figcaption data-lang="en">Released checkpoint on a nuScenes test scene. Left: ground truth; right: PriorMotion. Colors mark the predicted cell category; arrows show where each moving cell will be in 1.0 s.</figcaption>
+      <figcaption data-lang="zh">公开权重在 nuScenes 测试场景上的结果。左：真值；右：PriorMotion。颜色表示栅格类别，箭头表示运动栅格 1.0 秒后的位移。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-lang="en">Abstract</h2>
+    <h2 data-lang="zh">摘要</h2>
+    <div class="abstract" data-lang="en">
+      <p>Reliable spatial and motion perception is essential for safe autonomous navigation. Recently, class-agnostic motion prediction on bird's-eye view (BEV) cell grids derived from LiDAR point clouds has gained significant attention. However, existing frameworks typically perform cell classification and motion prediction on a per-pixel basis, neglecting important motion field priors such as rigidity constraints, temporal consistency, and future interactions between agents. These limitations lead to degraded performance, particularly in sparse and distant regions.</p>
+      <p>To address these challenges, we introduce PriorMotion, an innovative generative framework designed for class-agnostic motion prediction that integrates essential motion priors by modeling them as distributions within a structured latent space. Specifically, our method captures structured motion priors using raster-vector representations and employs a variational autoencoder with distinct dynamic and static components to learn future motion distributions in the latent space.</p>
+      <p>Experiments on the nuScenes dataset demonstrate that PriorMotion outperforms state-of-the-art methods across both traditional metrics and our newly proposed evaluation criteria. Notably, we achieve improvements of approximately 15.24% in accuracy for fast-moving objects, an 3.59% increase in generalization, a reduction of 0.0163 in motion stability, and a 31.52% reduction in prediction errors in distant regions. Further validation on FMCW LiDAR sensors confirms the robustness of our approach.</p>
+    </div>
+    <div class="abstract" data-lang="zh">
+      <p>可靠的空间与运动感知是自动驾驶安全导航的关键。近年来，基于激光雷达点云生成的鸟瞰图（BEV）栅格上的类别无关运动预测受到广泛关注。然而，现有方法通常逐像素地进行栅格分类和运动预测，忽略了刚体约束、时间一致性以及智能体之间未来交互等重要的运动场先验，导致性能下降，在稀疏和远距离区域尤为明显。</p>
+      <p>为此，我们提出 PriorMotion，一种面向类别无关运动预测的生成式框架，它将关键的运动先验建模为结构化隐空间中的分布。具体而言，我们用栅格-矢量表示刻画结构化的运动先验，并采用包含动态与静态分支的变分自编码器，在隐空间中学习未来运动的分布。</p>
+      <p>nuScenes 数据集上的实验表明，PriorMotion 在传统指标和我们新提出的评价指标上均优于现有最优方法：快速运动目标的精度提升约 15.24%，泛化性提升 3.59%，运动稳定性指标降低 0.0163，远距离区域的预测误差降低 31.52%。在 FMCW 激光雷达上的进一步验证也表明了方法的鲁棒性。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-lang="en">Motivation</h2>
+    <h2 data-lang="zh">动机</h2>
+    <figure>
+      <img src="static/img/teaser.jpg" alt="Comparison of PriorMotion with conventional pipelines" loading="lazy">
+      <figcaption data-lang="en">Conventional encoder-decoder pipelines vs. PriorMotion, which learns motion field priors and decodes motion with a generative decoder.</figcaption>
+      <figcaption data-lang="zh">传统编码器-解码器流程与 PriorMotion 的对比：PriorMotion 学习运动场先验，并用生成式解码器预测运动。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-lang="en">Overview</h2>
+    <h2 data-lang="zh">方法概览</h2>
+    <figure>
+      <img src="static/img/overview.jpg" alt="PriorMotion architecture" loading="lazy">
+      <figcaption data-lang="en">PriorMotion consists of a BEV encoder, a raster-vector prior encoder (used only in training) and a dynamic-static prior generator.</figcaption>
+      <figcaption data-lang="zh">PriorMotion 由 BEV 编码器、栅格-矢量先验编码器（仅训练时使用）和动静态先验生成器组成。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-lang="en">Results</h2>
+    <h2 data-lang="zh">结果</h2>
+    <p data-lang="en" style="text-align:center">More nuScenes test scenes predicted by the released checkpoint (left: ground truth, right: PriorMotion).</p>
+    <p data-lang="zh" style="text-align:center">更多 nuScenes 测试场景上的公开权重预测（左：真值，右：PriorMotion）。</p>
+    <div class="grid">
+      <figure><img src="static/vis/scene_820.gif" alt="nuScenes test scene 820" loading="lazy"></figure>
+      <figure><img src="static/vis/scene_189.gif" alt="nuScenes test scene 189" loading="lazy"></figure>
+      <figure><img src="static/vis/scene_381.gif" alt="nuScenes test scene 381" loading="lazy"></figure>
+      <figure><img src="static/vis/scene_823.gif" alt="nuScenes test scene 823" loading="lazy"></figure>
+    </div>
+    <figure style="margin-top:24px">
+      <img src="static/img/qualitative.jpg" alt="Qualitative comparison with the baseline" loading="lazy">
+      <figcaption data-lang="en">Comparison with the baseline on nuScenes. Top: (a) object-level and (b) grid-level ground truth. Bottom: (c) baseline and (d) PriorMotion.</figcaption>
+      <figcaption data-lang="zh">nuScenes 上与基线的对比。上：(a) 目标级真值，(b) 栅格级真值；下：(c) 基线，(d) PriorMotion。</figcaption>
+    </figure>
+    <figure style="margin-top:24px">
+      <img src="static/img/fmcw.jpg" alt="Qualitative results on FMCW LiDAR" loading="lazy">
+      <figcaption data-lang="en">Results on FMCW LiDAR data.</figcaption>
+      <figcaption data-lang="zh">FMCW 激光雷达数据上的结果。</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2 data-lang="en">Citation</h2>
+    <h2 data-lang="zh">引用</h2>
+<pre>@InProceedings{Qian_2025_ICCV,
+    author    = {Qian, Kangan and Miao, Jinyu and Jiao, Xinyu and Luo, Ziang and Fu, Zheng and Shi, Yining and Wang, Yunlong and Jiang, Kun and Yang, Diange},
+    title     = {PriorMotion: Generative Class-Agnostic Motion Prediction with Raster-Vector Motion Field Priors},
+    booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)},
+    month     = {October},
+    year      = {2025},
+    pages     = {27284-27294}
+}</pre>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span data-lang="en">Code under AGPL-3.0 / Apache-2.0; weights for non-commercial use under the nuScenes terms of use.</span>
+  <span data-lang="zh">代码采用 AGPL-3.0 / Apache-2.0 许可；权重仅限非商业用途，须遵守 nuScenes 使用条款。</span>
+</footer>
+
+<script>
+function setLang(l) {
+  document.body.classList.toggle('zh', l === 'zh');
+  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
+  document.getElementById('btn-en').classList.toggle('on', l === 'en');
+  document.getElementById('btn-zh').classList.toggle('on', l === 'zh');
+  try { localStorage.setItem('pm-lang', l); } catch (e) {}
+}
+(function () {
+  var q = new URLSearchParams(location.search).get('lang');
+  var saved = null; try { saved = localStorage.getItem('pm-lang'); } catch (e) {}
+  var l = q || saved || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
+  setLang(l === 'zh' ? 'zh' : 'en');
+})();
+</script>
+</body>
+</html>
